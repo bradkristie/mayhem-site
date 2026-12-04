@@ -145,8 +145,8 @@
           "name": "Hookers",
           "gp": 6,
           "w": 2,
-          "l": 4,
-          "otl": 0,
+          "l": 3,
+          "otl": 1,
           "gf": 23,
           "ga": 30,
           "players": [
@@ -192,7 +192,7 @@
         "times": ["4:00 PM", "5:30 PM", "7:00 PM", "8:30 PM"],
         "weeks": [
           {"date":"Oct. 18","games":["HOOKERS vs 151","PABC vs NSIDE","SEASONS vs DRUTH","COFFEE vs BAILEYS"]},
-          {"date":"Oct. 25","games":[{"teams":"HOOKERS vs NSIDE","score":"5-6","winner":"NSIDE"},{"teams":"COFFEE vs SEASONS","score":"4-3","winner":"COFFEE"},{"teams":"151 vs BAILEYS","score":"5-6","winner":"BAILEYS","ot":true},{"teams":"DRUTH vs PABC","score":"3-2","winner":"DRUTH"}]},
+          {"date":"Oct. 25","games":[{"teams":"HOOKERS vs NSIDE","score":"5-6","winner":"NSIDE","so":true},{"teams":"COFFEE vs SEASONS","score":"4-3","winner":"COFFEE"},{"teams":"151 vs BAILEYS","score":"5-6","winner":"BAILEYS","ot":true},{"teams":"DRUTH vs PABC","score":"3-2","winner":"DRUTH"}]},
           {"date":"Nov. 1","games":[{"teams":"COFFEE vs DRUTH","score":"11-1","winner":"COFFEE"},{"teams":"151 vs SEASONS","score":"9-1","winner":"151"},{"teams":"HOOKERS vs PABC","score":"2-3","winner":"PABC"},{"teams":"NSIDE vs BAILEYS","score":"4-5","winner":"BAILEYS"}]},
           {"date":"Nov. 8","games":[{"teams":"HOOKERS vs DRUTH","score":"6-5","winner":"HOOKERS","so":true},{"teams":"PABC vs NSIDE","score":"4-2","winner":"PABC"},{"teams":"SEASONS vs BAILEYS","score":"8-3","winner":"SEASONS"},{"teams":"151 vs COFFEE","score":"4-3","winner":"151","so":true}]},
           {"date":"Nov. 15","games":[{"teams":"DRUTH vs SEASONS","score":"1-4","winner":"SEASONS"},{"teams":"151 vs NSIDE","score":"5-9","winner":"NSIDE"},{"teams":"HOOKERS vs COFFEE","score":"2-6","winner":"COFFEE"},{"teams":"BAILEYS vs PABC","score":"6-5","winner":"BAILEYS","so":true}]},
