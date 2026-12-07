@@ -185,12 +185,49 @@ function showPlayer(name){
   dialog.showModal();
 }
 
+// Top 10 single-season point totals across every season (skaters only)
+function allTimeLeaders(limit = 10){
+  const rows = [];
+  Object.keys(seasons).forEach(key=>{
+    (seasons[key].teams || []).forEach(team=>{
+      (team.players || []).forEach(p=>{
+        if(p.goalie) return;
+        const g = p.g || 0, a = p.a || 0;
+        rows.push({name:p.name, season:key, team:team.name, g, a, pts:g + a});
+      });
+    });
+  });
+  return rows
+    .sort((a,b)=>b.pts - a.pts || b.g - a.g || a.season.localeCompare(b.season))
+    .slice(0, limit);
+}
+
+function showAllTime(){
+  const rows = allTimeLeaders(10);
+  const keys = Object.keys(seasons).sort();
+  document.getElementById('alltime-summary').textContent = keys.length
+    ? `Most points in a single season, ${keys[0]} through ${keys[keys.length-1]}` : 'No season data loaded';
+  let rank = 0;
+  document.querySelector('#alltime-table tbody').innerHTML = rows.map((r,i)=>{
+    // seasons tied on points share a rank
+    if(i === 0 || r.pts !== rows[i-1].pts) rank = i + 1;
+    return `<tr>
+      <td>${rank}</td>
+      <td>${playerLink(r.name)}<div class="alltime-meta">${r.season} &middot; ${escapeHtml(r.team)}</div></td>
+      <td>${r.g}</td><td>${r.a}</td><td><strong>${r.pts}</strong></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('alltime-dialog').showModal();
+}
+
 document.addEventListener('click', e=>{
+  if(e.target.closest('#alltime-link')){ showAllTime(); return; }
   const link = e.target.closest('.player-link');
   if(link){ showPlayer(link.dataset.player); return; }
-  const dialog = document.getElementById('player-dialog');
-  // close on the close button or a click on the backdrop
-  if(e.target.closest('.dialog-close') || e.target === dialog) dialog.close();
+  // close a dialog via its close button or a click on its backdrop
+  const close = e.target.closest('.dialog-close');
+  if(close){ close.closest('dialog').close(); return; }
+  if(e.target.tagName === 'DIALOG') e.target.close();
 });
 
 // Initialize
