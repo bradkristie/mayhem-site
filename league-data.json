@@ -238,7 +238,8 @@
             {"name":"Colin McCarthy","g":3,"a":6},
             {"name":"Jim Carpenter","g":5,"a":3},
             {"name":"Teagan Ketchum","g":2,"a":2},
-            {"name":"Tom Ruppel","g":1,"a":4}
+            {"name":"Tom Ruppel","g":1,"a":4},
+            {"name":"John Totzek","g":0,"a":0,"goalie":true}
           ]
         },
         {
@@ -262,7 +263,8 @@
             {"name":"Tom Quenelle","g":2,"a":5},
             {"name":"Eric Irving","g":4,"a":6},
             {"name":"Dennis Kaminsky","g":1,"a":3},
-            {"name":"Matt \"Doc\" LaFave","g":4,"a":0,"captain": true}
+            {"name":"Matt \"Doc\" LaFave","g":4,"a":0,"captain": true},
+            {"name":"Jake Gish","g":0,"a":0,"goalie":true}
           ]
         },
         {
@@ -308,7 +310,8 @@
             {"name":"Ashley Meyer","g":0,"a":10},
             {"name":"Paul Roselli","g":6,"a":2},
             {"name":"Jeff Mullen","g":1,"a":1},
-            {"name":"Shawn Boule","g":1,"a":2}
+            {"name":"Shawn Boule","g":1,"a":2},
+            {"name":"Joe Mohanchak","g":0,"a":0,"goalie":true}
           ]
         },
         {
@@ -331,7 +334,8 @@
             {"name":"Aaron Mortensen","g":1,"a":4},
             {"name":"Kermit Salfi","g":0,"a":6},
             {"name":"Dan Willis","g":1,"a":2},
-            {"name":"Paul Tidmarsh","g":0,"a":1}
+            {"name":"Paul Tidmarsh","g":0,"a":1},
+            {"name":"Luke Nally","g":0,"a":0,"goalie":true}
           ]
         },
         {
@@ -354,7 +358,8 @@
             {"name":"Matt Karpovich","g":5,"a":3},
             {"name":"Toby Pettinelli","g":0,"a":5},
             {"name":"Dylan Hack","g":2,"a":4},
-            {"name":"Jerry Bogan","g":0,"a":2}
+            {"name":"Jerry Bogan","g":0,"a":2},
+            {"name":"Colin Lengyel","g":0,"a":0,"goalie":true}
           ]
         },
         {
@@ -377,7 +382,8 @@
             {"name":"Bill Paquette","g":1,"a":1},
             {"name":"Pat Dunleavy","g":0,"a":2,"captain": true},
             {"name":"Jared Palermo","g":1,"a":0},
-            {"name":"Mark \"Turtle\" Howell","g":0,"a":2}
+            {"name":"Mark \"Turtle\" Howell","g":0,"a":2},
+            {"name":"Joe Spizuco","g":0,"a":0,"goalie":true}
           ]
         }
       ]
