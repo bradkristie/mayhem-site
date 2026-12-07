@@ -84,25 +84,9 @@ function renderLeaders(){
 
 // Goals against average from team totals: one goal is removed for each overtime loss.
 // Every team game is credited to the team's listed goalie (subs are not tracked).
-function goalieRows(){
-  const rows = [];
-  (leagueData.teams || []).forEach(team=>{
-    if(!team.gp) return;
-    (team.players || []).filter(p=>p.goalie).forEach(p=>{
-      const ga = Math.max(0, team.ga - (team.otl || 0));
-      rows.push({name:p.name, team:team.name, gp:team.gp, gaa: ga / team.gp});
-    });
-  });
-  return rows.sort((a,b)=>a.gaa - b.gaa);
-}
-
-function renderGoalieLeaders(){
-  const el = document.getElementById('goalie-leaders');
-  if(!el) return;
-  const rows = goalieRows();
-  el.innerHTML = rows.length
-    ? rows.map(r=>`<li>${playerLink(r.name)} — ${escapeHtml(r.team)} (${r.gaa.toFixed(2)} GAA)</li>`).join('')
-    : '<li class="small-muted">No goalies listed for this season</li>';
+function teamGAA(team){
+  if(!team.gp || team.ga == null) return null;
+  return Math.max(0, team.ga - (team.otl || 0)) / team.gp;
 }
 
 function renderTeams(){
@@ -173,7 +157,7 @@ function playerHistory(name){
   Object.keys(seasons).sort().reverse().forEach(key=>{
     (seasons[key].teams || []).forEach(team=>{
       (team.players || []).forEach(p=>{
-        if(p.name === name) rows.push({season:key, team:team.name, champion:team.champion, ...p});
+        if(p.name === name) rows.push({season:key, team:team.name, champion:team.champion, gaa:teamGAA(team), ...p});
       });
     });
   });
@@ -193,10 +177,11 @@ function showPlayer(name){
     <tr>
       <td>${r.season}</td>
       <td>${escapeHtml(r.team)}${r.champion? ' <img src="trophy.png" class="trophy" alt="Champs">':''}${r.captain? ' <img src="captain.png" class="captain" alt="Captain">':''}</td>
-      ${r.goalie ? '<td colspan="3"><span class="goalie-tag">Goalie</span></td>' : `<td>${r.g}</td><td>${r.a}</td><td>${r.g+r.a}</td>`}
+      ${r.goalie ? `<td colspan="3"><span class="goalie-tag">Goalie</span>${r.gaa != null ? ` &middot; ${r.gaa.toFixed(2)} GAA*` : ''}</td>` : `<td>${r.g}</td><td>${r.a}</td><td>${r.g+r.a}</td>`}
     </tr>`).join('');
   document.querySelector('#player-dialog-table tfoot').innerHTML = skaterRows.length > 1
     ? `<tr><td colspan="2">Career</td><td>${tg}</td><td>${ta}</td><td>${tg+ta}</td></tr>` : '';
+  document.getElementById('player-dialog-note').hidden = !rows.some(r=>r.goalie && r.gaa != null);
   dialog.showModal();
 }
 
@@ -240,7 +225,6 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     if(h) h.textContent = `Standings ${key}`;
     renderStandings();
     renderLeaders();
-    renderGoalieLeaders();
     renderTeams();
     renderSchedule();
   }

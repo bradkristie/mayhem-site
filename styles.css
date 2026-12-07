@@ -30,7 +30,7 @@ body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradi
 table{width:100%;border-collapse:collapse;color:var(--text)}
 th,td{text-align:left;padding:8px;font-size:0.95rem;border-bottom:1px solid rgba(255,255,255,0.03)}
 th{color:var(--muted);font-weight:600;font-size:0.85rem}
-.leaders-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.leaders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gaa-note{font-size:0.78rem;margin:8px 0 0}
 .teams-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .team-card{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
