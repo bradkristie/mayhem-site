@@ -82,6 +82,29 @@ function renderLeaders(){
   byPoints.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.pts} Pts)`; pEl.appendChild(li);});
 }
 
+// Goals against average from team totals: one goal is removed for each overtime loss.
+// Every team game is credited to the team's listed goalie (subs are not tracked).
+function goalieRows(){
+  const rows = [];
+  (leagueData.teams || []).forEach(team=>{
+    if(!team.gp) return;
+    (team.players || []).filter(p=>p.goalie).forEach(p=>{
+      const ga = Math.max(0, team.ga - (team.otl || 0));
+      rows.push({name:p.name, team:team.name, gp:team.gp, gaa: ga / team.gp});
+    });
+  });
+  return rows.sort((a,b)=>a.gaa - b.gaa);
+}
+
+function renderGoalieLeaders(){
+  const el = document.getElementById('goalie-leaders');
+  if(!el) return;
+  const rows = goalieRows();
+  el.innerHTML = rows.length
+    ? rows.map(r=>`<li>${playerLink(r.name)} — ${escapeHtml(r.team)} (${r.gaa.toFixed(2)} GAA)</li>`).join('')
+    : '<li class="small-muted">No goalies listed for this season</li>';
+}
+
 function renderTeams(){
   const grid = document.getElementById('teams-grid');
   grid.innerHTML = '';
@@ -217,6 +240,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     if(h) h.textContent = `Standings ${key}`;
     renderStandings();
     renderLeaders();
+    renderGoalieLeaders();
     renderTeams();
     renderSchedule();
   }
