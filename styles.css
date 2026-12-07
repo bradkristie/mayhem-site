@@ -62,11 +62,17 @@ th{color:var(--muted);font-weight:600;font-size:0.85rem}
 .highlight{border-left-color:rgba(245,158,11,0.45)}
 .highlight-title{margin:0;font-size:1.05rem;line-height:1.3}
 .highlight .headline-sub{font-size:0.88rem}
-/* Main headline with image below the text; image kept short on phones */
+/* Main headline with image below the text.
+   minmax(0,1fr) and min-width:0 stop the image from forcing the page wider than a phone screen. */
+.headlines{grid-template-columns:minmax(0,1fr)}
+.headlines>*,.headline--media{min-width:0}
 .headline--media{padding:0;overflow:hidden}
 .headline-body{padding:14px 16px}
-.headline-img{display:block;width:100%;height:160px;object-fit:cover;object-position:40% 50%}
-@media (min-width:600px){.headline-img{height:240px}}
+.headline-pic{display:block}
+/* Phones: tighter-cropped phone image shown at its natural shape, scaled to the screen width */
+.headline-img{display:block;width:100%;max-width:100%;height:auto}
+/* Tablets and desktop: unchanged from before */
+@media (min-width:600px){.headline-img{height:240px;object-fit:cover;object-position:40% 50%}}
 @media (min-width:900px){.headline-img{height:300px}}
 @media (max-width:900px){.highlights-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.headline-title{font-size:1.2rem}}
