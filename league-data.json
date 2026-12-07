@@ -287,7 +287,8 @@
             {"name":"Steve Yeager","g":1,"a":2},
             {"name":"Ryan Smith","g":1,"a":2},
             {"name":"Nick Maccracken","g":1,"a":3},
-            {"name":"Mike Lashway","g":0,"a":2}
+            {"name":"Mike Lashway","g":0,"a":2},
+            {"name":"Ty Wood","g":0,"a":0,"goalie":true}
           ]
         },
         {
