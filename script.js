@@ -41,7 +41,7 @@ function renderStandings(){
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${i+1}</td>
-      <td>${t.name}${t.champion? ' <img src="trophy.png" class="trophy" alt="Champs">':''}</td>
+      <td>${t.name}${t.champion? ' <img src="icons/trophy.png" class="trophy" alt="Champs">':''}</td>
       <td>${t.gp}</td>
       <td>${t.w}</td>
       <td>${t.l}</td>
@@ -77,9 +77,9 @@ function renderLeaders(){
   const pEl = document.getElementById('points-leaders');
   gEl.innerHTML = ''; aEl.innerHTML = ''; pEl.innerHTML = '';
 
-  byGoals.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.g}G ${p.a}A)`; gEl.appendChild(li);});
-  byAssists.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.a}A ${p.g}G)`; aEl.appendChild(li);});
-  byPoints.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.pts} Pts)`; pEl.appendChild(li);});
+  byGoals.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="icons/captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.g}G ${p.a}A)`; gEl.appendChild(li);});
+  byAssists.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="icons/captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.a}A ${p.g}G)`; aEl.appendChild(li);});
+  byPoints.forEach(p=>{ const li = document.createElement('li'); li.innerHTML = `${playerLink(p.name)}${p.captain? ' <img src="icons/captain.png" class="captain" alt="Captain">':''} — ${p.team} (${p.pts} Pts)`; pEl.appendChild(li);});
 }
 
 // Goals against average from team totals: one goal is removed for each overtime loss.
@@ -96,12 +96,12 @@ function renderTeams(){
     const div = document.createElement('div');
     div.className = 'team-card card';
     div.innerHTML = `
-      <h4>${t.name} ${t.champion? '<img src="trophy.png" class="trophy" alt="Champs">':''} <span class="small-muted">(${t.id})</span></h4>
+      <h4>${t.name} ${t.champion? '<img src="icons/trophy.png" class="trophy" alt="Champs">':''} <span class="small-muted">(${t.id})</span></h4>
       <p class="small-muted">GP: ${t.gp} • W-L-OTL: ${t.w}-${t.l}-${t.otl} • PTS: ${computePts(t)}</p>
       <p class="small-muted">GF: ${t.gf} • GA: ${t.ga} • GD: ${t.gf - t.ga}</p>
       <details>
         <summary>Player Stats</summary>
-        <ul>${[...t.players].sort((a,b)=>(a.goalie?1:0)-(b.goalie?1:0) || (b.g+b.a)-(a.g+a.a) || b.g-a.g).map(p=>`<li>${playerLink(p.name)}${p.captain? ' <img src="captain.png" class="captain" alt="Captain">':''}${p.goalie? ' <span class="goalie-tag">(G)</span>':` — ${p.g}G ${p.a}A (${p.g+p.a} Pts)`}</li>`).join('')}</ul>
+        <ul>${[...t.players].sort((a,b)=>(a.goalie?1:0)-(b.goalie?1:0) || (b.g+b.a)-(a.g+a.a) || b.g-a.g).map(p=>`<li>${playerLink(p.name)}${p.captain? ' <img src="icons/captain.png" class="captain" alt="Captain">':''}${p.goalie? ' <span class="goalie-tag">(G)</span>':` — ${p.g}G ${p.a}A (${p.g+p.a} Pts)`}</li>`).join('')}</ul>
       </details>
     `;
     grid.appendChild(div);
@@ -176,7 +176,7 @@ function showPlayer(name){
   document.querySelector('#player-dialog-table tbody').innerHTML = rows.map(r=>`
     <tr>
       <td>${r.season}</td>
-      <td>${escapeHtml(r.team)}${r.champion? ' <img src="trophy.png" class="trophy" alt="Champs">':''}${r.captain? ' <img src="captain.png" class="captain" alt="Captain">':''}</td>
+      <td>${escapeHtml(r.team)}${r.champion? ' <img src="icons/trophy.png" class="trophy" alt="Champs">':''}${r.captain? ' <img src="icons/captain.png" class="captain" alt="Captain">':''}</td>
       ${r.goalie ? `<td colspan="3"><span class="goalie-tag">Goalie</span>${r.gaa != null ? ` &middot; ${r.gaa.toFixed(2)} GAA*` : ''}</td>` : `<td>${r.g}</td><td>${r.a}</td><td>${r.g+r.a}</td>`}
     </tr>`).join('');
   document.querySelector('#player-dialog-table tfoot').innerHTML = skaterRows.length > 1
