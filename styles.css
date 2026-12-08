@@ -5,7 +5,7 @@ html,body{height:100%}
 body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#071027 0%,#0b1220 100%);color:var(--text);-webkit-font-smoothing:antialiased}
 .container{max-width:1100px;margin:24px auto;padding:16px}
 .site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 16px}
-.site-header h1{margin:0;font-size:1.4rem}
+.site-header h1{margin:0;font-size:1.5rem}
 .site-nav a{color:var(--muted);margin-left:12px;text-decoration:none}
 
 .standings-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -24,8 +24,8 @@ body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradi
 #schedule-table .sched-played strong{color:var(--text)}
 
 .brand{display:flex;align-items:center;gap:12px}
-.site-logo{height:48px;width:auto;display:block}
-@media (max-width:600px){.site-logo{height:34px}}
+.site-logo{height:52px;width:auto;display:block}
+@media (max-width:600px){.site-logo{height:40px}.site-header h1{font-size:1.45rem}}
 .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.02));border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:8px}
 table{width:100%;border-collapse:collapse;color:var(--text)}
 th,td{text-align:left;padding:8px;font-size:0.95rem;border-bottom:1px solid rgba(255,255,255,0.03)}
