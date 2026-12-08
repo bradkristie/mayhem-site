@@ -1,6 +1,7 @@
 // `leagueData` is loaded from `league-data.json` at runtime. This keeps the data separate from the UI code.
 let leagueData = null; // currently-selected season data (object with teams[])
 let seasons = {};
+let playerPhotos = {}; // player name -> small photo path, from league-data.json
 let currentSeasonKey = null;
 
 async function loadLeagueData(){
@@ -9,6 +10,7 @@ async function loadLeagueData(){
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     // support both formats: { teams: [...] } and { seasons: { 'YYYY-YYYY': { teams: [...] } } }
+    playerPhotos = json.playerPhotos || {};
     if(json.seasons){
       seasons = json.seasons;
     }else if(json.teams){
@@ -171,6 +173,15 @@ function showPlayer(name){
   const tg = skaterRows.reduce((s,r)=>s+r.g, 0);
   const ta = skaterRows.reduce((s,r)=>s+r.a, 0);
   document.getElementById('player-dialog-name').textContent = name;
+  const photo = document.getElementById('player-dialog-photo');
+  if(playerPhotos[name]){
+    photo.src = playerPhotos[name];
+    photo.alt = `Photo of ${name}`;
+    photo.hidden = false;
+  }else{
+    photo.hidden = true;
+    photo.removeAttribute('src');
+  }
   document.getElementById('player-dialog-summary').textContent =
     `${rows.length} season${rows.length===1?'':'s'}` + (skaterRows.length ? ` • ${tg}G ${ta}A • ${tg+ta} Pts career` : '');
   document.querySelector('#player-dialog-table tbody').innerHTML = rows.map(r=>`
