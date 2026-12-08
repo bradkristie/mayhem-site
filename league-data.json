@@ -593,7 +593,8 @@
             {"name":"Kyle Cooper","g":10,"a":6},
             {"name":"B.J. Epting","g":5,"a":6},
             {"name":"Tom Ruppel","g":3,"a":6},
-            {"name":"Brian Barnes","g":0,"a":3}
+            {"name":"Brian Barnes","g":0,"a":3},
+            {"name":"Joe Mohanchak","g":0,"a":0,"goalie":true}
           ]
         },
         {
