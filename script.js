@@ -213,26 +213,54 @@ function allTimeLeaders(limit = 10){
     .slice(0, limit);
 }
 
-function showAllTime(){
-  const rows = allTimeLeaders(10);
+// Top 10 career point totals: every skater season added up by player name
+function careerLeaders(limit = 10){
+  const totals = new Map();
+  Object.keys(seasons).forEach(key=>{
+    (seasons[key].teams || []).forEach(team=>{
+      (team.players || []).forEach(p=>{
+        if(p.goalie) return;
+        const t = totals.get(p.name) || {name:p.name, g:0, a:0, seasons:new Set(), teams:new Set()};
+        t.g += p.g || 0; t.a += p.a || 0;
+        t.seasons.add(key); t.teams.add(team.name);
+        totals.set(p.name, t);
+      });
+    });
+  });
+  return [...totals.values()]
+    .map(t=>({...t, pts:t.g + t.a}))
+    .sort((a,b)=>b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name))
+    .slice(0, limit);
+}
+
+function showAllTime(mode = 'season'){
+  const career = mode === 'career';
+  const rows = career ? careerLeaders(10) : allTimeLeaders(10);
   const keys = Object.keys(seasons).sort();
-  document.getElementById('alltime-summary').textContent = keys.length
-    ? `Most points in a single season, ${keys[0]} through ${keys[keys.length-1]}` : 'No season data loaded';
+  const span = keys.length ? `${keys[0]} through ${keys[keys.length-1]}` : '';
+  document.getElementById('alltime-summary').textContent = !keys.length ? 'No season data loaded'
+    : career ? `Most career points, ${span}` : `Most points in a single season, ${span}`;
+  document.querySelectorAll('.alltime-tab').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
   let rank = 0;
   document.querySelector('#alltime-table tbody').innerHTML = rows.map((r,i)=>{
     // seasons tied on points share a rank
     if(i === 0 || r.pts !== rows[i-1].pts) rank = i + 1;
     return `<tr>
       <td>${rank}</td>
-      <td>${playerLink(r.name)}<div class="alltime-meta">${r.season} &middot; ${escapeHtml(r.team)}</div></td>
+      <td>${playerLink(r.name)}<div class="alltime-meta">${career
+        ? `${r.seasons.size} season${r.seasons.size===1?'':'s'} &middot; ${[...r.teams].map(escapeHtml).join(', ')}`
+        : `${r.season} &middot; ${escapeHtml(r.team)}`}</div></td>
       <td>${r.g}</td><td>${r.a}</td><td><strong>${r.pts}</strong></td>
     </tr>`;
   }).join('');
-  document.getElementById('alltime-dialog').showModal();
+  const dialog = document.getElementById('alltime-dialog');
+  if(!dialog.open) dialog.showModal();
 }
 
 document.addEventListener('click', e=>{
-  if(e.target.closest('#alltime-link')){ showAllTime(); return; }
+  if(e.target.closest('#alltime-link')){ showAllTime('season'); return; }
+  const tab = e.target.closest('.alltime-tab');
+  if(tab){ showAllTime(tab.dataset.mode); return; }
   const link = e.target.closest('.player-link');
   if(link){ showPlayer(link.dataset.player); return; }
   // close a dialog via its close button or a click on its backdrop
