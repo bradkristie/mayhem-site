@@ -196,8 +196,8 @@ function showPlayer(name){
   dialog.showModal();
 }
 
-// Top 10 single-season point totals across every season (skaters only)
-function allTimeLeaders(limit = 10){
+// Top 20 single-season point totals across every season (skaters only)
+function allTimeLeaders(limit = 20){
   const rows = [];
   Object.keys(seasons).forEach(key=>{
     (seasons[key].teams || []).forEach(team=>{
@@ -213,8 +213,8 @@ function allTimeLeaders(limit = 10){
     .slice(0, limit);
 }
 
-// Top 10 career point totals: every skater season added up by player name
-function careerLeaders(limit = 10){
+// Top 20 career point totals: every skater season added up by player name
+function careerLeaders(limit = 20){
   const totals = new Map();
   Object.keys(seasons).forEach(key=>{
     (seasons[key].teams || []).forEach(team=>{
@@ -235,7 +235,7 @@ function careerLeaders(limit = 10){
 
 function showAllTime(mode = 'season'){
   const career = mode === 'career';
-  const rows = career ? careerLeaders(10) : allTimeLeaders(10);
+  const rows = career ? careerLeaders(20) : allTimeLeaders(20);
   const keys = Object.keys(seasons).sort();
   const span = keys.length ? `${keys[0]} through ${keys[keys.length-1]}` : '';
   document.getElementById('alltime-summary').textContent = !keys.length ? 'No season data loaded'
