@@ -91,3 +91,7 @@ th{color:var(--muted);font-weight:600;font-size:0.85rem}
 /* Player photo on the right of the popup header; name and summary are centered vertically beside it */
 .dialog-head>div:first-child{align-self:center}
 .player-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(245,158,11,0.6)}
+
+/* Past headlines archive */
+.archive-week{margin-bottom:28px}
+.headlines .leaders-more{margin:0}
