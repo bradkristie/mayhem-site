@@ -257,7 +257,51 @@ function showAllTime(mode = 'season'){
   if(!dialog.open) dialog.showModal();
 }
 
+// Game-by-game results for the latest week that has scoring details ("box") in the newest season
+function latestResultsWeek(){
+  const key = Object.keys(seasons).sort().pop();
+  const sched = key && seasons[key].schedule;
+  if(!sched || !sched.weeks) return null;
+  const weeks = sched.weeks.filter(w=>(w.games || []).some(g=>g && g.box));
+  return weeks.length ? {season:seasons[key], sched, week:weeks[weeks.length-1]} : null;
+}
+
+function showResults(){
+  const found = latestResultsWeek();
+  if(!found) return;
+  const {season, sched, week} = found;
+  const teamName = id=>(season.teams.find(t=>t.id === id) || {name:id}).name;
+  document.getElementById('results-title').textContent = `${week.label || 'Week'} Results`;
+  document.getElementById('results-summary').textContent = week.date;
+  document.getElementById('results-body').innerHTML = week.games.map((g,i)=>{
+    if(!g || !g.box) return '';
+    const goals = g.score.split('-');
+    const winIdx = g.teams.split(' vs ').indexOf(g.winner);
+    const extra = g.ot ? ' (OT)' : g.so ? ' (SO)' : '';
+    const sides = g.box.map((b,j)=>{
+      const players = [...b.players].sort((x,y)=>(y[1]+y[2])-(x[1]+x[2]) || y[1]-x[1]);
+      const list = players.map(([name,gl,a,tag])=>{
+        const who = tag === 'sub' ? `<span>${escapeHtml(name)} <span class="small-muted">(sub)</span></span>` : playerLink(name);
+        const line = [gl ? `${gl}G` : '', a ? `${a}A` : ''].filter(Boolean).join(' ');
+        return `<li>${who} <span class="result-line">${line}</span></li>`;
+      }).join('');
+      return `<div class="result-team${j === winIdx ? ' result-team--win' : ''}">
+        <div class="result-team-head"><span>${escapeHtml(teamName(b.team))}</span><span class="result-goals">${goals[j]}</span></div>
+        <ul>${list || '<li class="small-muted">No scoring</li>'}</ul>
+        ${b.note ? `<p class="small-muted result-note">${escapeHtml(b.note)}</p>` : ''}
+      </div>`;
+    }).join('');
+    return `<section class="result-game card">
+      <p class="headline-kicker">${sched.times && sched.times[i] ? sched.times[i] : ''}${extra ? ` &middot; Final${extra}` : ' &middot; Final'}</p>
+      <div class="result-teams">${sides}</div>
+    </section>`;
+  }).join('');
+  const dialog = document.getElementById('results-dialog');
+  if(!dialog.open) dialog.showModal();
+}
+
 document.addEventListener('click', e=>{
+  if(e.target.closest('#results-link')){ showResults(); return; }
   if(e.target.closest('#alltime-link')){ showAllTime('season'); return; }
   const tab = e.target.closest('.alltime-tab');
   if(tab){ showAllTime(tab.dataset.mode); return; }
@@ -272,6 +316,12 @@ document.addEventListener('click', e=>{
 // Initialize
 document.addEventListener('DOMContentLoaded', async ()=>{
   await loadLeagueData();
+  const resultsWeek = latestResultsWeek();
+  const resultsLink = document.getElementById('results-link');
+  if(resultsWeek && resultsLink){
+    resultsLink.innerHTML = `${escapeHtml(resultsWeek.week.label || 'Week')} Results &rarr;`;
+    resultsLink.hidden = false;
+  }
   const select = document.getElementById('season-select');
   if(!select) return;
   // populate season dropdown

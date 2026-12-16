@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>EC Mayhem Hockey League</title>
-  <link rel="stylesheet" href="styles.css?v=20261216b">
+  <link rel="stylesheet" href="styles.css?v=20261216c">
 </head>
 <body>
   <header class="site-header">
@@ -50,7 +50,7 @@
           <p class="headline-sub">Mark Gimenza had a goal and two assists as Coffee Planet beat Seasons in the 8:30 game. Reilly Moak and Ryan Cummings also scored.</p>
         </article>
       </div>
-      <p class="leaders-more"><a class="footer-link" href="headlines.html">Past Headlines &rarr;</a></p>
+      <p class="leaders-more headline-links"><button type="button" class="footer-link" id="results-link" hidden>Week Results &rarr;</button><a class="footer-link" href="headlines.html">Past Headlines &rarr;</a></p>
     </section>
 
     <section id="standings">
@@ -122,6 +122,17 @@
     <small>Last Update : 12/16/2026</small>
   </footer>
 
+  <dialog id="results-dialog" class="player-dialog results-dialog">
+    <div class="dialog-head">
+      <div>
+        <h3 id="results-title">Results</h3>
+        <p id="results-summary" class="small-muted"></p>
+      </div>
+      <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="dialog-body" id="results-body"></div>
+  </dialog>
+
   <dialog id="alltime-dialog" class="player-dialog">
     <div class="dialog-head">
       <div>
@@ -161,6 +172,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=20261216b"></script>
+  <script src="script.js?v=20261216c"></script>
 </body>
 </html>

@@ -203,7 +203,19 @@
           {"date":"Nov. 22","games":[{"teams":"151 vs PABC","score":"4-5","winner":"PABC","so":true},{"teams":"COFFEE vs NSIDE","score":"4-7","winner":"NSIDE"},{"teams":"BAILEYS vs DRUTH","score":"4-5","winner":"DRUTH"},{"teams":"HOOKERS vs SEASONS","score":"3-1","winner":"HOOKERS"}]},
           {"date":"Nov. 29","games":[{"teams":"151 vs DRUTH","score":"3-2","winner":"151"},{"teams":"HOOKERS vs BAILEYS","score":"5-9","winner":"BAILEYS"},{"teams":"SEASONS vs NSIDE","score":"5-6","winner":"NSIDE"},{"teams":"PABC vs COFFEE","score":"5-2","winner":"PABC"}]},
           {"date":"Dec. 6","games":[{"teams":"COFFEE vs BAILEYS","score":"2-7","winner":"BAILEYS"},{"teams":"SEASONS vs PABC","score":"1-4","winner":"PABC"},{"teams":"DRUTH vs NSIDE","score":"7-10","winner":"NSIDE"},{"teams":"HOOKERS vs 151","score":"3-9","winner":"151"}]},
-          {"date":"Dec. 13","games":[{"teams":"HOOKERS vs NSIDE","score":"3-6","winner":"NSIDE"},{"teams":"DRUTH vs PABC","score":"2-9","winner":"PABC"},{"teams":"151 vs BAILEYS","score":"6-8","winner":"BAILEYS"},{"teams":"COFFEE vs SEASONS","score":"5-2","winner":"COFFEE"}]},
+          {"date":"Dec. 13","label":"Week 8","games":[
+            {"teams":"HOOKERS vs NSIDE","score":"3-6","winner":"NSIDE","box":[
+              {"team":"HOO","players":[["Matt Russell",1,0],["Josh Daigle",1,0],["Zach Eck",1,0],["Adam Cowie",0,2],["Nick Maccracken",0,1],["Chris Kugler",0,1]]},
+              {"team":"NRM","players":[["Sam Hartz",5,0],["Dan \"Hulk\" Rothaupt",1,1],["Eric Irving",0,2],["Paul Roselli",0,2]]}]},
+            {"teams":"DRUTH vs PABC","score":"2-9","winner":"PABC","box":[
+              {"team":"DRT","players":[["Charlie LaVilla",1,1],["Dan Minns",1,1],["Jimmy Collins",0,2]]},
+              {"team":"PAB","players":[["Jake Miller",3,0],["Greg \"Jr.\" Warnken",2,3],["Dan Winters",2,1],["Dylan Longton",1,2],["Kevin Fiore",0,1],["Colin McCarthy",0,1]],"note":"One PABC goal has no scorer on the scoresheet."}]},
+            {"teams":"151 vs BAILEYS","score":"6-8","winner":"BAILEYS","box":[
+              {"team":"151","players":[["Josh Kent",2,2],["Jordan Beck",2,1],["Sonny Bollart",1,1],["Shawn Boule",1,1],["Will Thompsen",0,1]]},
+              {"team":"BAI","players":[["Andrew Rizzi",3,1],["Rich Miller",2,0],["Vince Fushino",1,2],["Bill Paquette",1,1],["Bobby Choquette",1,0]]}]},
+            {"teams":"COFFEE vs SEASONS","score":"5-2","winner":"COFFEE","box":[
+              {"team":"COP","players":[["Collins",2,0,"sub"],["Mark Gimenza",1,2],["Ryan Cummings",1,1],["Reilly Moak",1,0],["Mark Stocker",0,1]]},
+              {"team":"SEA","players":[["Robbie Stubbs",1,0],["Carter",1,0,"sub"],["Matt \"Doc\" LaFave",0,1],["Nick Bonanza",0,1]]}]}]},
           {"date":"Dec. 20","games":["COFFEE vs DRUTH","151 vs SEASONS","NSIDE vs BAILEYS","HOOKERS vs PABC"]},
           {"date":"Dec. 27","games":["PABC vs NSIDE","HOOKERS vs DRUTH","151 vs COFFEE","SEASONS vs BAILEYS"]},
           {"date":"Jan. 3","games":["HOOKERS vs COFFEE","BAILEYS vs PABC","DRUTH vs SEASONS","151 vs NSIDE"]},
